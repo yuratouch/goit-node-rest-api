@@ -1,7 +1,7 @@
-import sequelize from "./sequelize.js";
-import { DataTypes } from "sequelize";
+import sequelize from './sequelize.js';
+import { DataTypes } from 'sequelize';
 
-const Contact = sequelize.define("contact", {
+const Contact = sequelize.define('contact', {
   id: {
     type: DataTypes.UUID,
     defaultValue: DataTypes.UUIDV4,
@@ -25,6 +25,15 @@ const Contact = sequelize.define("contact", {
     type: DataTypes.BOOLEAN,
     defaultValue: false,
   },
+  owner: {
+    type: DataTypes.UUID,
+    allowNull: false,
+    references: { model: 'users', key: 'id' },
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  },
 });
+
+// Contact.sync({ alter: true });
 
 export default Contact;

@@ -1,12 +1,12 @@
-import { Sequelize } from "sequelize";
+import { Sequelize } from 'sequelize';
 
 const url = process.env.DB_URL;
 if (!url) {
-  throw new Error("DB_URL is not set");
+  throw new Error('DB_URL is not set');
 }
 
 const sequelize = new Sequelize(url, {
-  dialect: "postgres",
+  dialect: 'postgres',
   logging: false,
   dialectOptions: {
     ssl: {
@@ -19,7 +19,7 @@ const sequelize = new Sequelize(url, {
 
 try {
   await sequelize.authenticate();
-  console.log("Database connection successful");
+  console.log('Database connection successful');
 } catch (error) {
   console.log(`Database connection error: ${error.message}`);
   process.exit(1);

@@ -1,4 +1,4 @@
-import Joi from "joi";
+import Joi from 'joi';
 
 const NAME_MAX_LENGTH = 30;
 const NAME_MIN_LENGTH = 3;
