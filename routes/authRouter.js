@@ -1,20 +1,32 @@
 import express from 'express';
-import { login, register, logout, getCurrentUser, updateCurrentUserAvatar } from '../controllers/authController.js';
+import {
+  loginController,
+  registerController,
+  verifyController,
+  resendVerificationEmailController,
+  logoutController,
+  getCurrentUserController,
+  updateCurrentUserAvatarController,
+} from '../controllers/authController.js';
 import validateBody from '../middlewares/validateBody.js';
 import authenticate from '../middlewares/authenticate.js';
 import upload from '../middlewares/upload.js';
-import { registerSchema, loginSchema } from '../schemas/authSchemas.js';
+import { registerSchema, loginSchema, emailSchema } from '../schemas/authSchemas.js';
 
 const authRouter = express.Router();
 
-authRouter.post('/register', validateBody(registerSchema), register);
+authRouter.post('/register', validateBody(registerSchema), registerController);
 
-authRouter.post('/login', validateBody(loginSchema), login);
+authRouter.post('/login', validateBody(loginSchema), loginController);
 
-authRouter.post('/logout', authenticate, logout);
+authRouter.get('/verify/:verificationToken', verifyController);
 
-authRouter.get('/current', authenticate, getCurrentUser);
+authRouter.post('/verify', validateBody(emailSchema), resendVerificationEmailController);
 
-authRouter.patch('/avatar', authenticate, upload.single('avatar'), updateCurrentUserAvatar);
+authRouter.post('/logout', authenticate, logoutController);
+
+authRouter.get('/current', authenticate, getCurrentUserController);
+
+authRouter.patch('/avatar', authenticate, upload.single('avatar'), updateCurrentUserAvatarController);
 
 export default authRouter;

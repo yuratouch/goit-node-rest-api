@@ -28,8 +28,16 @@ const User = sequelize.define('user', {
   token: {
     type: DataTypes.STRING,
   },
+  verify: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false,
+  },
+  verificationToken: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
 });
 
-// User.sync({ alter: true })
+// User.sync({ force: true })
 
 export default User;
